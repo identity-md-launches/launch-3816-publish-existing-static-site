@@ -20,6 +20,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.IMD_PLAYWRIGHT || 'playwright');
 const CID = 'bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq';
 const MODEL = '0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee';
+const MODEL_SLUG = 'archive/huggingfacetb/smollm2-135m-instruct'; // the slug Sepolia returns for MODEL
 const dist = join(root, 'dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
 mkdirSync(outDir, { recursive: true });
@@ -93,7 +94,11 @@ for (const base of bases) {
       const texts = await page.locator('a[href*="#/model/0x"]').allInnerTexts();
       note = `${n} model links rendered: ${texts.map((t) => t.trim().split('\n')[0]).join('; ')}`;
       await page.locator('a[href*="#/model/0x"]').first().scrollIntoViewIfNeeded();
+      // At 390 wide the first row starts below the first screen, so the shot is scrolled to it;
+      // the note records where the row was at scrollY 0 and how far the shot is scrolled.
+      const firstTop = await page.evaluate(() => { window.scrollTo(0, 0); return Math.round(document.querySelector('a[href*="#/model/0x"]').getBoundingClientRect().top); });
       await page.evaluate(() => { const a = document.querySelector('a[href*="#/model/0x"]'); a && window.scrollBy(0, a.getBoundingClientRect().top - 120); });
+      note += ` | first model link top at scrollY 0: ${firstTop}px (viewport height ${vp.height}) | shot scrollY: ${await page.evaluate(() => Math.round(window.scrollY))}`;
     } catch (e) { ok = false; note = 'no model links: ' + e.message.split('\n')[0]; }
     await page.waitForTimeout(1500);
     await shot('explorer', u1, ok, note);
@@ -102,12 +107,34 @@ for (const base of bases) {
     await page.goto(u2, { waitUntil: 'load' });
     ok = true; note = '';
     try {
-      await page.waitForSelector('h1', { timeout: 90000 });
+      // Wait for this model's own card heading (not any h1) and the card's section navigation
+      // (<nav aria-label="Model sections">: Model card / Files / Reputation), then bring both into
+      // the viewport. The hash-only navigation keeps the explorer's scroll position, so start at 0.
+      const heading = page.locator('h1', { hasText: MODEL_SLUG });
+      await heading.first().waitFor({ state: 'visible', timeout: 90000 });
+      const sections = page.getByRole('navigation', { name: 'Model sections' });
+      await sections.waitFor({ state: 'visible', timeout: 90000 });
       await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-      await page.waitForTimeout(2000);
-      note = 'h1: ' + (await page.locator('h1').first().innerText()).slice(0, 120);
-      const tabs = await page.getByRole('tab').allInnerTexts().catch(() => []);
-      note += ' | tabs: ' + tabs.join(', ');
+      await page.evaluate((slug) => {
+        window.scrollTo(0, 0);
+        const h = [...document.querySelectorAll('h1')].find((e) => e.textContent.includes(slug));
+        const n = document.querySelector('nav[aria-label="Model sections"]');
+        const top = Math.min(h.getBoundingClientRect().top, n.getBoundingClientRect().top);
+        const bottom = Math.max(h.getBoundingClientRect().bottom, n.getBoundingClientRect().bottom);
+        if (bottom > window.innerHeight - 8) window.scrollBy(0, Math.min(top - 8, bottom - window.innerHeight + 8));
+      }, MODEL_SLUG);
+      await page.waitForTimeout(1500);
+      const inView = await page.evaluate((slug) => {
+        const vh = window.innerHeight, vw = window.innerWidth;
+        const h = [...document.querySelectorAll('h1')].find((e) => e.textContent.includes(slug));
+        const n = document.querySelector('nav[aria-label="Model sections"]');
+        const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), inside: r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw && r.height > 0 }; };
+        return { heading: box(h), sections: box(n), scrollY: Math.round(window.scrollY), current: n?.querySelector('[aria-current]')?.textContent ?? null };
+      }, MODEL_SLUG);
+      ok = Boolean(inView.heading?.inside && inView.sections?.inside);
+      note = `h1: ${(await heading.first().innerText()).slice(0, 120)} | sections: ${(await sections.getByRole('link').allInnerTexts()).join(', ')} (current: ${inView.current})`
+        + ` | in viewport: heading ${JSON.stringify(inView.heading)}, sections nav ${JSON.stringify(inView.sections)}, scrollY ${inView.scrollY}`;
+      if (!ok) note = 'heading or section navigation outside the viewport: ' + note;
     } catch (e) { ok = false; note = 'card not visible: ' + e.message.split('\n')[0]; }
     await shot('model-card', page.url(), ok, note);
     // 3. Files tab, opened by clicking the tab

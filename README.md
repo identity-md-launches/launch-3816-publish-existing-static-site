@@ -149,6 +149,8 @@ The release at `4056e5b` was restored, rebuilt with Node 22 and verified on 2026
 
 [docs/publication/REPORT.md](docs/publication/REPORT.md) has the full record: commands and output, import options, local browser checks at 1280 and 390 px under both an origin root and an `/ipfs/<CID>/` subpath, 12 screenshots, console results, the design review and what is still unverified. [DESIGN.md](DESIGN.md) documents the implemented design system.
 
+App defects found in review are **not** fixed in this release: the brief forbids changing the app and requires the verified CID. [docs/publication/upstream-fixes.patch](docs/publication/upstream-fixes.patch) fixes them for the source repository. It applies to `4056e5b` with `git apply`, and the patched tree passed `tsc --noEmit`, 705/705 vitest tests and `npm run build`. Applying it produces a new release with a new manifest and CID. See the report's "Revision" section.
+
 Preview the exact release locally without a rebuild by running `npm run preview` after `npm run build`, or `python3 -m http.server 8080 --bind 127.0.0.1` from the repository root and opening `http://127.0.0.1:8080/dist/#/`. To re-run the browser checks once the site is live:
 
 ```sh

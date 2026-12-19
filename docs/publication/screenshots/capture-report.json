@@ -1,6 +1,6 @@
 {
-  "started": "2026-12-19T13:56:06.731Z",
-  "browser": "chromium 154.0.8037.0",
+  "started": "2026-12-19T14:30:17.325Z",
+  "browser": "chromium 161.0.8219.4",
   "served": {
     "root": [
       {
@@ -124,25 +124,25 @@
           "file": "root-1280-explorer.png",
           "url": "http://127.0.0.1:4801/#/",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:14.184Z",
+          "capturedAt": "2026-12-19T14:30:26.888Z",
           "loaded": true,
-          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct"
+          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct | first model link top at scrollY 0: 852px (viewport height 800) | shot scrollY: 732"
         },
         {
           "name": "model-card",
           "file": "root-1280-model-card.png",
           "url": "http://127.0.0.1:4801/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:16.237Z",
+          "capturedAt": "2026-12-19T14:30:29.600Z",
           "loaded": true,
-          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | tabs: "
+          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | sections: Model card, Files, Reputation (current: Model card) | in viewport: heading {\"top\":358,\"bottom\":407,\"inside\":true}, sections nav {\"top\":104,\"bottom\":163,\"inside\":true}, scrollY 0"
         },
         {
           "name": "files",
           "file": "root-1280-files.png",
           "url": "http://127.0.0.1:4801/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee/files",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:17.365Z",
+          "capturedAt": "2026-12-19T14:30:31.185Z",
           "loaded": true,
           "note": "Manifest verified visible: true"
         }
@@ -167,25 +167,25 @@
           "file": "root-390-explorer.png",
           "url": "http://127.0.0.1:4801/#/",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:26.775Z",
+          "capturedAt": "2026-12-19T14:30:41.621Z",
           "loaded": true,
-          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct"
+          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct | first model link top at scrollY 0: 1030px (viewport height 844) | shot scrollY: 910"
         },
         {
           "name": "model-card",
           "file": "root-390-model-card.png",
           "url": "http://127.0.0.1:4801/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:28.816Z",
+          "capturedAt": "2026-12-19T14:30:43.617Z",
           "loaded": true,
-          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | tabs: "
+          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | sections: Model card, Files, Reputation (current: Model card) | in viewport: heading {\"top\":434,\"bottom\":514,\"inside\":true}, sections nav {\"top\":98,\"bottom\":157,\"inside\":true}, scrollY 0"
         },
         {
           "name": "files",
           "file": "root-390-files.png",
           "url": "http://127.0.0.1:4801/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee/files",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:29.923Z",
+          "capturedAt": "2026-12-19T14:30:45.007Z",
           "loaded": true,
           "note": "Manifest verified visible: true"
         }
@@ -210,25 +210,25 @@
           "file": "gateway-1280-explorer.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:38.333Z",
+          "capturedAt": "2026-12-19T14:30:54.210Z",
           "loaded": true,
-          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct"
+          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct | first model link top at scrollY 0: 852px (viewport height 800) | shot scrollY: 732"
         },
         {
           "name": "model-card",
           "file": "gateway-1280-model-card.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:40.382Z",
+          "capturedAt": "2026-12-19T14:30:56.192Z",
           "loaded": true,
-          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | tabs: "
+          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | sections: Model card, Files, Reputation (current: Model card) | in viewport: heading {\"top\":358,\"bottom\":407,\"inside\":true}, sections nav {\"top\":104,\"bottom\":163,\"inside\":true}, scrollY 0"
         },
         {
           "name": "files",
           "file": "gateway-1280-files.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee/files",
           "viewport": "1280x800",
-          "capturedAt": "2026-12-19T13:56:41.498Z",
+          "capturedAt": "2026-12-19T14:30:58.181Z",
           "loaded": true,
           "note": "Manifest verified visible: true"
         }
@@ -253,25 +253,25 @@
           "file": "gateway-390-explorer.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:50.908Z",
+          "capturedAt": "2026-12-19T14:31:07.835Z",
           "loaded": true,
-          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct"
+          "note": "3 model links rendered: e2e-test/demo-base; e2e-test/demo-ft; archive/huggingfacetb/smollm2-135m-instruct | first model link top at scrollY 0: 1030px (viewport height 844) | shot scrollY: 910"
         },
         {
           "name": "model-card",
           "file": "gateway-390-model-card.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:52.946Z",
+          "capturedAt": "2026-12-19T14:31:09.606Z",
           "loaded": true,
-          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | tabs: "
+          "note": "h1: archive/huggingfacetb/smollm2-135m-instruct | sections: Model card, Files, Reputation (current: Model card) | in viewport: heading {\"top\":434,\"bottom\":514,\"inside\":true}, sections nav {\"top\":98,\"bottom\":157,\"inside\":true}, scrollY 0"
         },
         {
           "name": "files",
           "file": "gateway-390-files.png",
           "url": "http://127.0.0.1:4802/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/#/model/0x60b4db8204edba600219df0d07243a9edca6b897717d8c58a498263a15c878ee/files",
           "viewport": "390x844",
-          "capturedAt": "2026-12-19T13:56:54.055Z",
+          "capturedAt": "2026-12-19T14:31:11.010Z",
           "loaded": true,
           "note": "Manifest verified visible: true"
         }
@@ -279,5 +279,5 @@
       "horizontalOverflow": false
     }
   ],
-  "finished": "2026-12-19T13:56:54.070Z"
+  "finished": "2026-12-19T14:31:11.159Z"
 }

@@ -12,7 +12,7 @@ Date: 2026-12-19 (UTC). The site name is `modelhub`.
 | Rebuilt `dist/` vs. committed `dist/` | Byte-identical (`diff -r` printed nothing) |
 | Computed CID | `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq`. This matches `release/manifest.json`. |
 | Pinned | **No, not in this job.** See [Pinning and hosting](#pinning-and-hosting). |
-| imd.site URL | **Not assigned yet.** `https://modelhub.imd.site/` was requested; it answered `404 "Nothing is published as modelhub.imd.site."` at 13:57 UTC |
+| imd.site URL | **Not assigned yet.** `https://modelhub.imd.site/` was requested; it answered `404 "Nothing is published as modelhub.imd.site."` at 13:57 UTC, and again when re-checked during the revision (before 14:30 UTC) |
 | Gateway link | `https://gateway.pinata.cloud/ipfs/bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq/`. **Not working yet** (timed out, because nothing is pinned) |
 | Screenshots | 12 real PNGs, made against `dist/` served locally at an origin root and under `/ipfs/<CID>/`. They are not from the published URLs. |
 | Console errors, page errors | 0 and 0 in each of the 4 combinations (local serving) |
@@ -77,7 +77,7 @@ What I saw on the live URLs at 2026-12-19 13:57 UTC:
 
 ## Browser checks (done locally, before publication)
 
-Script: [`capture.mjs`](capture.mjs), run twice with the same results. Browser: Playwright Chromium 154.0.8037.0, headless, deviceScaleFactor 1. Sepolia reads went to the default RPC `https://ethereum-sepolia-rpc.publicnode.com`, and manifests went to `https://gateway.pinata.cloud/ipfs/`. These were live network requests, not fixtures.
+Script: [`capture.mjs`](capture.mjs). The current screenshots and `capture-report.json` come from the revised script, run on 2026-12-19 from 14:30 UTC. Browser: Playwright Chromium headless shell 161.0.8219.4, headless, deviceScaleFactor 1. Sepolia reads went to the default RPC `https://ethereum-sepolia-rpc.publicnode.com`, and manifests went to `https://gateway.pinata.cloud/ipfs/`. These were live network requests, not fixtures.
 
 The same `dist/` files were served at two base URLs by a minimal Node static server on loopback:
 
@@ -101,22 +101,22 @@ The models listed from the Sepolia registry were `e2e-test/demo-base`, `e2e-test
 
 ### Screenshots
 
-All 12 files are in [`screenshots/`](screenshots/), along with the raw record in [`capture-report.json`](screenshots/capture-report.json). Each is a viewport screenshot. The explorer shots are scrolled so the first model row is in view.
+All 12 files are in [`screenshots/`](screenshots/), along with the raw record in [`capture-report.json`](screenshots/capture-report.json). Each is a viewport screenshot. The explorer shots are scrolled so the first model row is in view. At scrollY 0 the first model link's top edge was at 852 px (1280×800 viewport) and 1030 px (390×844), below the first screen; the shots are scrolled to 732 and 910. The model-card shots wait for the `archive/huggingfacetb/smollm2-135m-instruct` heading and the `Model sections` navigation (Model card / Files / Reputation, current: Model card). They are recorded as loaded only when both bounding boxes lie inside the viewport (all four: scrollY 0, heading top 358 px at 1280 and 434 px at 390, nav top 104 and 98 px). The Files shots were opened by clicking the Files link and scrolled until "Manifest verified" was visible.
 
 | File | URL | Viewport | Captured (UTC) |
 | --- | --- | --- | --- |
-| `root-1280-explorer.png` | `http://127.0.0.1:4801/#/` | 1280×800 | 2026-12-19T13:56:14.184Z |
-| `root-1280-model-card.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee` | 1280×800 | 2026-12-19T13:56:16.237Z |
-| `root-1280-files.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee/files` | 1280×800 | 2026-12-19T13:56:17.365Z |
-| `root-390-explorer.png` | `http://127.0.0.1:4801/#/` | 390×844 | 2026-12-19T13:56:26.775Z |
-| `root-390-model-card.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee` | 390×844 | 2026-12-19T13:56:28.816Z |
-| `root-390-files.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee/files` | 390×844 | 2026-12-19T13:56:29.923Z |
-| `gateway-1280-explorer.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/` | 1280×800 | 2026-12-19T13:56:38.333Z |
-| `gateway-1280-model-card.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee` | 1280×800 | 2026-12-19T13:56:40.382Z |
-| `gateway-1280-files.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee/files` | 1280×800 | 2026-12-19T13:56:41.498Z |
-| `gateway-390-explorer.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/` | 390×844 | 2026-12-19T13:56:50.908Z |
-| `gateway-390-model-card.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee` | 390×844 | 2026-12-19T13:56:52.946Z |
-| `gateway-390-files.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee/files` | 390×844 | 2026-12-19T13:56:54.055Z |
+| `root-1280-explorer.png` | `http://127.0.0.1:4801/#/` | 1280×800 | 2026-12-19T14:30:26.888Z |
+| `root-1280-model-card.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee` | 1280×800 | 2026-12-19T14:30:29.600Z |
+| `root-1280-files.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee/files` | 1280×800 | 2026-12-19T14:30:31.185Z |
+| `root-390-explorer.png` | `http://127.0.0.1:4801/#/` | 390×844 | 2026-12-19T14:30:41.621Z |
+| `root-390-model-card.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee` | 390×844 | 2026-12-19T14:30:43.617Z |
+| `root-390-files.png` | `http://127.0.0.1:4801/#/model/0x60b4…78ee/files` | 390×844 | 2026-12-19T14:30:45.007Z |
+| `gateway-1280-explorer.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/` | 1280×800 | 2026-12-19T14:30:54.210Z |
+| `gateway-1280-model-card.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee` | 1280×800 | 2026-12-19T14:30:56.192Z |
+| `gateway-1280-files.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee/files` | 1280×800 | 2026-12-19T14:30:58.181Z |
+| `gateway-390-explorer.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/` | 390×844 | 2026-12-19T14:31:07.835Z |
+| `gateway-390-model-card.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee` | 390×844 | 2026-12-19T14:31:09.606Z |
+| `gateway-390-files.png` | `http://127.0.0.1:4802/ipfs/bafybeih…cfckq/#/model/0x60b4…78ee/files` | 390×844 | 2026-12-19T14:31:11.010Z |
 
 ## Unverified checks
 
@@ -151,3 +151,27 @@ Better Interface coverage. These source checks ran without a browser:
 - **UI states:** loading, empty and verified states seen in the browser.
 
 The rendered checks were made in headless Chromium, as listed above. These remain limitations: no WebKit pass, no screen-reader pass, and contrast measured only by the probe.
+
+
+## Revision (review findings, 2026-12-19)
+
+The release, CID and `dist/` are unchanged. During the revision, restore, build and verify were re-run with Node v22.24.0 on a fresh `git clone` of the source at `4056e5b3723b90ff039aa8acbc111d35b8505c88`, with no `VITE_*` set. All three exited 0, and verify printed `OK: dist/ matches release/manifest.json (7 files, built from 443cab6d99c08192a59baf1bba58792fef0be670)`. `diff -r` showed the rebuilt `dist/` is identical to the committed one. `src/`, `index.html`, `package*.json`, `release/`, `scripts/`, `vite.config.ts` and `tsconfig.json` are also identical to the source commit. `https://modelhub.imd.site/` still answered 404, the Pinata gateway path timed out, and `dweb.link` answered 429. Nothing is pinned or live yet.
+
+| Finding | Reproduced on the committed `dist/` (Chromium, 390×844, live Sepolia) | Outcome |
+| --- | --- | --- |
+| First screen at 390 hides the model list (`src/base.css:71`) | Yes. The `.hero` is 330 px tall, and the first model link's top edge is at y=1030 px at scrollY 0 | Not changed in this release (the brief forbids app changes). Fixed in the patch: first link at y=679 px |
+| No favicon, `og:title` or `og:image` (`index.html`) | Yes. 0 / 0 / 0 matching elements | Not changed in this release. Fixed in the patch: `public/favicon.svg` (the M mark), `public/og-image.png` 1200×630, og/twitter meta |
+| Model-card screenshots omit heading and section tabs (`capture.mjs`) | Yes. The old script waited for any `h1` and kept the explorer's scroll position | **Fixed** in `capture.mjs`. The 12 screenshots were re-captured (see above) |
+| Clear keeps unsubmitted filters (`src/views/explorer/index.tsx:132`) | Yes. After typing a slug and clicking Clear on `#/`, the Slug field still held the slug | Not changed in this release. Fixed in the patch: `type="button"` resets the five fields and the error, then navigates. A regression test was added |
+| Retry missing records does not re-fetch the head manifest (`src/views/card/index.tsx:451`) | Yes, in the source: `onRetry={commitState.reload}`, and `commitState` resolves to `null` without `?commit=` | Not changed in this release. Fixed in the patch: `commit === undefined ? repoState.reload : commitState.reload` |
+| Error text contrast 3.41:1 (`src/views/explorer/explorer.css:8`) | Yes. The alert renders `rgb(192,57,43)` on `#10131b` = 3.41:1 | Not changed in this release. Fixed in the patch: `#f0d98a` = 13.26:1 |
+
+Why the app defects are not fixed here: the brief says "Website only: do not change the app's code, design or behaviour", "do not patch the source, manifest or verifier", and "publish those same files without another build or transformations". Any of these fixes changes the bundle. That breaks `verify.mjs` against the requester's manifest and moves the CID away from the expected `bafybeih2up7…cfckq`.
+
+[`upstream-fixes.patch`](upstream-fixes.patch) is for the source repository. It applies cleanly to `4056e5b` (`git apply --check`). On the patched tree with Node 22: `tsc --noEmit` exit 0, `vitest run` passed 29 files and 705 tests (704 existing, 3 updated for the removed hero, plus 1 new Clear test), and `npm run build` succeeded. A browser check of that build gave these results at 390×844:
+- the first model link is at y=679 px;
+- the icon, og:title and og:image are present;
+- Slug is empty after Clear;
+- the error colour is `rgb(240,217,138)`.
+
+Its `og:image` is relative (`./og-image.png`). Once the imd.site origin is assigned, change it to the absolute HTTPS URL. After that, record a new release (`release/record.mjs`) with its new manifest and CID. That is the requester's decision.
